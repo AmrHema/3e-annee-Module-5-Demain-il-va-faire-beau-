@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRAVO! en français</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff9100;
+            --secondary: #1a73e8;
+            --bg: #f0f2f5;
+            --card-bg: #ffffff;
+            --text-dark: #2d3436;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+            color: var(--text-dark);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #fb8c00);
+            color: white;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p { margin-top: 10px; font-size: 1.1rem; opacity: 0.9; }
+
+        .container { max-width: 1200px; margin: 20px auto; padding: 0 15px; }
+
+        .category-section { margin-bottom: 50px; }
+
+        .category-title {
+            background-color: var(--primary);
+            color: white;
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 50px;
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .card:active { transform: scale(0.95); }
+
+        .fr {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+            direction: ltr;
+        }
+
+        .ar { display: block; color: #636e72; font-size: 1rem; }
+
+        .voice-icon { font-size: 0.8rem; color: #ccc; margin-top: 8px; display: block; }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .card { padding: 15px; }
+            .fr { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>BRAVO! en français</h1>
+        <p>3e année - Module 5 - Demain, il va faire beau !</p>
+    </header>
+
+    <div class="container" id="content"></div>
+
+    <script>
+        const data = [
+            {
+                title: "Les membres de la famille (أفراد العائلة)",
+                words: [
+                    ["les grands-parents", "الأجداد"], ["le grand-père", "الجد"], ["la grand-mère", "الجدة"],
+                    ["les parents", "الآباء"], ["le père", "الأب"], ["la mère", "الأم"],
+                    ["l'oncle", "العم/الخال"], ["la tante", "العمة/الخالة"], ["le frère", "الأخ"],
+                    ["la sœur", "الأخت"], ["le cousin", "ابن العم/الخال"], ["la cousine", "ابنة العم/الخال"]
+                ]
+            },
+            {
+                title: "Les professions (المهن)",
+                words: [
+                    ["un docteur", "دكتور"], ["un médecin", "طبيب"], ["un pharmacien", "صيدلي"],
+                    ["un professeur", "مدرس"], ["un joueur", "لاعب"], ["un chanteur", "مطرب"],
+                    ["un ingénieur", "مهندس"], ["un acteur", "ممثل"], ["un coiffeur", "كوافير"],
+                    ["un pilote", "طيار"], ["un avocat", "محامي"], ["un journaliste", "صحفي"]
+                ]
+            },
+            {
+                title: "Les sports (الرياضة)",
+                words: [
+                    ["le football", "كرة القدم"], ["le basket", "كرة السلة"], ["le tennis", "التنس"],
+                    ["le judo", "الجودو"], ["le cyclisme", "ركوب الدراجات"], ["la natation", "السباحة"],
+                    ["la boxe", "الملاكمة"], ["la danse", "الرقص"]
+                ]
+            },
+            {
+                title: "La météo et le climat (الطقس والمناخ)",
+                words: [
+                    ["le temps", "الطقس"], ["le soleil", "الشمس"], ["le ciel", "السماء"],
+                    ["le vent", "الرياح"], ["la pluie", "المطر"], ["la neige", "الثلج"],
+                    ["l'été", "الصيف"], ["l'hiver", "الشتاء"], ["le printemps", "الربيع"],
+                    ["l'automne", "الخريف"]
+                ]
+            },
+            {
+                title: "Les mois de l'année (شهور السنة)",
+                words: [
+                    ["janvier", "يناير"], ["février", "فبراير"], ["mars", "مارس"], ["avril", "أبريل"],
+                    ["mai", "مايو"], ["juin", "يونيو"], ["juillet", "يوليو"], ["août", "أغسطس"],
+                    ["septembre", "سبتمبر"], ["octobre", "أكتوبر"], ["novembre", "نوفمبر"], ["décembre", "ديسمبر"]
+                ]
+            },
+            {
+                title: "Les verbes essentiels (أفعال هامة)",
+                words: [
+                    ["aimer", "يحب"], ["préférer", "يفضل"], ["manger", "يأكل"], ["boire", "يشرب"],
+                    ["prendre", "يأخذ/يتناول"], ["préparer", "يجهز"], ["jouer", "يلعب"], ["voyager", "يسافر"],
+                    ["se réveiller", "يستيقظ"], ["se lever", "ينهض"], ["se coucher", "ينام"]
+                ]
+            }
+        ];
+
+        function speak(text) {
+            window.speechSynthesis.cancel();
+            const msg = new SpeechSynthesisUtterance(text);
+            msg.lang = 'fr-FR';
+            window.speechSynthesis.speak(msg);
+        }
+
+        const contentDiv = document.getElementById('content');
+        data.forEach(section => {
+            const sec = document.createElement('div');
+            sec.className = 'category-section';
+            sec.innerHTML = `<div class="category-title">${section.title}</div>`;
+            const grid = document.createElement('div');
+            grid.className = 'grid';
+            section.words.forEach(w => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.onclick = () => speak(w[0]);
+                card.innerHTML = `<span class="fr">${w[0]}</span><span class="ar">${w[1]}</span><span class="voice-icon">🔊 نطق</span>`;
+                grid.appendChild(card);
+            });
+            sec.appendChild(grid);
+            contentDiv.appendChild(sec);
+        });
+    </script>
+</body>
+</html>
